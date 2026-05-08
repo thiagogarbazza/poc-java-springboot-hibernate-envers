@@ -1,0 +1,27 @@
+app:
+
+spring:
+  main:
+    banner-mode: "off"
+    lazy-initialization: true
+  datasource:
+    initialize: true
+    initialization-mode: always
+    driver-class-name: org.postgresql.Driver
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/my_db}
+    username: ${POSTGRES_USER:my_db_user}
+    password: ${POSTGRES_PASSWORD:my_db_pass}
+  jpa:
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        id.new_generator_mappings: false
+        jdbc.time_zone: UTC
+      org.hibernate.envers:
+        # REVINFO -> com.github.thiagogarbazza.pocs.app.utils.persistence.envers.RevisionInformation
+        audit_table_prefix: h_
+        audit_table_sufix: _aud
+        revision_field_name: revision_information_id
+        revision_type_field_name: revision_information_type
